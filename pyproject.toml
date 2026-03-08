@@ -1,0 +1,19 @@
+[project]
+name = "coder"
+version = "0.1.0"
+description = "Coding assistant"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic",
+    "rich",
+]
+
+[project.scripts]
+coder = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "chatbot"]
+
+[tool.uv]
+package = true
