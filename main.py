@@ -11,7 +11,8 @@ def main():
 
     client = Anthropic(api_key = os.environ.get("ANTHROPIC_API_KEY"))
 
-    message = client.messages.create(
+    message = client.beta.messages.create(
+        model = "claude-haiku-4-5",
         max_tokens = 1024,
         messages = [{
             "role": "user",
@@ -33,12 +34,25 @@ def main():
                            who is just looking for a reference example.
                         """,
         }],
-        model = "claude-haiku-4-5",
+        mcp_servers = [{
+            "type": "url",
+            "url": "https://mcp.context7.com/mcp",
+            "name": "context7",
+            "authorization_token": "CONTEXT7_API_KEY"
+        }],
+        tools = [{
+            "type": "mcp_toolset",
+            "mcp_server_name": "context7"
+        }],
+        betas=["mcp-client-2025-11-20"],
     )
 
-    response = message.content[0].text
-
+    response = "(no response)"
+    for entry in message.content:
+        if entry.type == 'text':
+            response = entry.text
     console.print(Markdown(response))
+
 
 
 if __name__ == "__main__":
