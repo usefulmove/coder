@@ -40,10 +40,17 @@ def main():
             "name": "context7",
             "authorization_token": "CONTEXT7_API_KEY"
         }],
-        tools = [{
-            "type": "mcp_toolset",
-            "mcp_server_name": "context7"
-        }],
+        tools = [
+            {
+                "type": "mcp_toolset",
+                "mcp_server_name": "context7",
+            },
+            {
+                "type": "web_search_20250305",
+                "name": "web_search",
+                "max_uses": 5,
+            },
+        ],
         betas=["mcp-client-2025-11-20"],
     )
 
