@@ -54,11 +54,15 @@ def main():
         betas=["mcp-client-2025-11-20"],
     )
 
-    response = "(no response)"
     for entry in message.content:
-        if entry.type == 'text':
-            response = entry.text
-    console.print(Markdown(response))
+        match entry:
+            case e if e.type == "text":
+                console.print("\n")
+                console.print(Markdown(e.text))
+            case _:
+                continue
+
+
 
 
 
