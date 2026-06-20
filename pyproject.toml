@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "coder"
 version = "0.1.1"
@@ -13,7 +17,7 @@ dependencies = [
 coder = "main:main"
 
 [tool.setuptools]
-py-modules = ["main", "chatbot"]
+py-modules = ["main"]
 
 [tool.uv]
 package = true

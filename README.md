@@ -6,12 +6,21 @@ explanation — without leaving the terminal.
 
 ## Installation
 
+Install the CLI directly from GitHub with `pipx`:
+
 ```bash
-# Clone the repository
+pipx install git+https://github.com/usefulmove/coder.git
+```
+
+This installs the `coder` entrypoint in an isolated environment and makes it
+available on your PATH.
+
+For local development, clone the repository and install it in editable mode:
+
+```bash
 git clone https://github.com/usefulmove/coder.git
 cd coder
 
-# Install with uv (recommended)
 uv venv
 source .venv/bin/activate
 uv pip install -e .
@@ -21,8 +30,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
 ```
-
-This installs the `coder` entrypoint (mapped to `main:main`).
 
 ## Setup
 
